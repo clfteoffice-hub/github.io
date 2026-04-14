@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register for LTC Programs">
+    <title>Register - LTC</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo.png" type="image/png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="logo.png" alt="LTC Logo" onerror="this.style.display='none'">
+                <span>LTC</span>
+            </a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="trainings.html" class="nav-link">Trainings</a></li>
+                <li><a href="certifications.html" class="nav-link">Certifications</a></li>
+                <li><a href="testing.html" class="nav-link">Testing</a></li>
+                <li><a href="register.html" class="nav-link active">Register</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li>
+                    <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Register Now</h1>
+            <p>Take the first step towards your brighter future</p>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section class="section">
+        <div class="container">
+            <div class="register-container fade-in">
+                <h2>Student Registration</h2>
+                <p class="subtitle">Fill out the form below to register for your chosen program</p>
+                
+                <form id="registration-form">
+                    <!-- Personal Information -->
+                    <div class="form-group">
+                        <label for="full-name">Full Name *</label>
+                        <input type="text" id="full-name" name="full-name" required placeholder="Enter your full name">
+                        <span class="error-message">This field is required</span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                            <span class="error-message">Please enter a valid email</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+1 234 567 890">
+                            <span class="error-message">Please enter a valid phone number</span>
+                        </div>
+                    </div>
+
+                    <!-- Program Selection -->
+                    <div class="form-group">
+                        <label for="program-category">Program Category *</label>
+                        <select id="program-category" name="program-category" required>
+                            <option value="">Select a Program Category</option>
+                            <optgroup label="Trainings">
+                                <option value="digital-skills">Digital Skills</option>
+                                <option value="ai-technology">AI & Emerging Technologies</option>
+                                <option value="web-development">Web Development</option>
+                                <option value="data-analysis">Data Analysis</option>
+                                <option value="entrepreneurship">Entrepreneurship</option>
+                                <option value="communication">Communication & Leadership</option>
+                            </optgroup>
+                            <optgroup label="Certifications">
+                                <option value="it-certifications">IT Certifications</option>
+                                <option value="business-certifications">Business Certifications</option>
+                            </optgroup>
+                            <optgroup label="Testing">
+                                <option value="english-toefl">English - TOEFL</option>
+                                <option value="english-ielts">English - IELTS</option>
+                            </optgroup>
+                        </select>
+                        <span class="error-message">Please select a program category</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specific-program">Specific Program *</label>
+                        <select id="specific-program" name="specific-program" required disabled>
+                            <option value="">Select a Program Category First</option>
+                        </select>
+                        <span class="error-message">Please select a specific program</span>
+                    </div>
+
+                    <!-- Start Date -->
+                    <div class="form-group">
+                        <label for="start-date">Preferred Start Date *</label>
+                        <input type="date" id="start-date" name="start-date" required>
+                        <span class="error-message">Please select a start date</span>
+                    </div>
+
+                    <!-- Additional Notes -->
+                    <div class="form-group">
+                        <label for="notes">Additional Notes (Optional)</label>
+                        <textarea id="notes" name="notes" rows="4" placeholder="Any questions or additional information you'd like to share..."></textarea>
+                    </div>
+
+                    <!-- Terms & Conditions -->
+                    <div class="form-group" style="display: flex; align-items: flex-start; gap: 10px;">
+                        <input type="checkbox" id="terms" name="terms" required style="width: auto; margin-top: 5px;">
+                        <label for="terms" style="font-weight: normal;">I agree to the terms and conditions and privacy policy</label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-submit">
+                        <button type="submit" class="btn btn-primary btn-lg">Submit Registration</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Happens Next Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="text-center fade-in">
+                <h2 class="section-title">What Happens Next?</h2>
+            </div>
+            <div class="features-grid grid grid-4 stagger-children">
+                <div class="feature-card">
+                    <div class="feature-icon">📧</div>
+                    <h4>Confirmation Email</h4>
+                    <p>You'll receive a confirmation email with your registration details within 24 hours.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📞</div>
+                    <h4>Phone Call</h4>
+                    <p>Our admissions team will contact you to discuss program details and answer questions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h4>Documentation</h4>
+                    <p>We'll guide you through the enrollment process and required documentation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h4>Start Learning</h4>
+                    <p>Begin your learning journey on the scheduled start date!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact for Help -->
+    <section class="section">
+        <div class="container text-center">
+            <div class="fade-in" style="max-width: 600px; margin: 0 auto;">
+                <h2 style="margin-bottom: 20px;">Need Help?</h2>
+                <p style="color: var(--text-light); margin-bottom: 30px;">If you have any questions or need assistance with the registration process, please don't hesitate to contact us.</p>
+                <a href="contact.html" class="btn btn-primary">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Popup -->
+    <div class="success-popup">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h3>Registration Successful!</h3>
+            <p>Thank you for registering. We'll contact you soon with more details.</p>
+            <button class="btn btn-primary close-popup">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h4>LTC</h4>
+                    <p>Vocational Center for Learning, Testing and Excellence. Empowering skills for a global future.</p>
+                    <p style="margin-top: 10px;"><em>Motto: Build. Learn. Excel.</em></p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">t</a>
+                        <a href="#" aria-label="Instagram">i</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="trainings.html">Trainings</a></li>
+                        <li><a href="certifications.html">Certifications</a></li>
+                        <li><a href="testing.html">Testing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="trainings.html">Digital Skills</a></li>
+                        <li><a href="trainings.html">Web Development</a></li>
+                        <li><a href="certifications.html">IT Certifications</a></li>
+                        <li><a href="testing.html">English Tests</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Email: info@ltc.edu</li>
+                        <li>Phone: +1 234 567 890</li>
+                        <li>Address: [Your Address Here]</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LTC - Vocational Center for Learning, Testing and Excellence. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top">↑</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
