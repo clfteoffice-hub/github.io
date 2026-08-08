@@ -1,70 +1,70 @@
-# LTC Website Development Plan
+# VTILTC Website Redesign - Full Stack Implementation Plan
 
 ## Task Summary
-Build a fully functional, responsive, modern website for Vocational Center for Learning, Testing and Excellence (LTC) using HTML5, CSS3, and vanilla JavaScript.
+Redesign the existing LTC static website into a modern, world-class full-stack institutional platform for **VTILTC** (Vocational Training Institute of Learning, Testing and Centre for Excellence), Bamenda, Cameroon.
 
-## Website Structure
-1. **index.html** - Home Page
-2. **about.html** - About Page
-3. **trainings.html** - Trainings Page
-4. **certifications.html** - Certifications Page
-5. **testing.html** - Testing Page
-6. **register.html** - Registration Page
-7. **contact.html** - Contact Page
-8. **style.css** - Main stylesheet
-9. **script.js** - Main JavaScript file
+**Tech Stack:**
+- Frontend: Next.js 14 + TypeScript + Tailwind CSS + Framer Motion
+- Backend: Node.js + Express + TypeScript
+- Database: PostgreSQL (via `pg`)
+- Auth: JWT + bcrypt password hashing
+- Storage: Local uploads (media library) / cloud-ready
+- Deploy: Dev via `concurrently`
+
+## Architecture
+```
+ltc-website/
+├── client/          (Next.js 14 App Router + TS + Tailwind + Framer Motion)
+├── server/          (Express + TS + PostgreSQL)
+├── docker-compose.yml
+├── .env.example
+└── README.md
+```
 
 ## Implementation Steps
 
-### Step 1: Create Project Structure
-- [x] Create ltc-website folder
-- [x] Create TODO.md for tracking
+### Step 1: Root Configuration
+- [x] Create root package.json (npm workspaces + concurrently)
+- [x] Create .gitignore
+- [x] Create .env.example
+- [x] Create docker-compose.yml
+- [x] Create README.md
 
-### Step 2: Create style.css (Foundation)
-- [ ] Define CSS variables for branding colors (placeholders)
-- [ ] Reset and base styles
-- [ ] Navigation styles (sticky, hamburger menu)
-- [ ] Footer styles
-- [ ] Responsive design (media queries)
-- [ ] Animations and hover effects
+### Step 2: Backend (server/)
+- [x] package.json, tsconfig.json
+- [x] DB connection pool + schema init
+- [x] Auth (JWT, bcrypt, roles)
+- [x] Content API (programmes, certifications, news, events, testimonials, gallery, partners, faqs)
+- [x] Admissions API (apply, list, approve/reject, export)
+- [x] User Management API
+- [x] Media API (multer uploads)
+- [x] SEO API
+- [x] Analytics API
+- [x] Seed script (admin user + demo content)
+- [x] PostgreSQL configured on port 5433 (password reset to 'postgres')
+- [x] Database `vtiltc` created and seeded
 
-### Step 3: Create script.js
-- [ ] Mobile menu toggle
-- [ ] Dynamic dropdown for registration form
-- [ ] Form validation
-- [ ] Filter functionality for certifications
-- [ ] Scroll animations
-- [ ] Scroll-to-top button
-- [ ] Dark/Light mode toggle
-- [ ] Animated counters
+### Step 3: Frontend (client/)
+- [x] Scaffold Next.js app (layout, globals, theme)
+- [x] Shared components (Navbar, Footer, Hero, Cards, etc.)
+- [x] Home page (all sections)
+- [x] About page
+- [x] Programmes page
+- [x] Testing page
+- [x] Certifications page
+- [x] Admissions page
+- [x] News & Events page
+- [x] Gallery page
+- [x] Partners page
+- [x] Contact page
+- [x] Student Portal (future-ready placeholder)
+- [x] Admin Dashboard (login, overview, content, admissions, users, media, seo, analytics)
 
-### Step 4: Create HTML Pages
-- [ ] index.html - Home Page
-- [ ] about.html - About Page
-- [ ] trainings.html - Trainings Page
-- [ ] certifications.html - Certifications Page
-- [ ] testing.html - Testing Page
-- [ ] register.html - Registration Page
-- [ ] contact.html - Contact Page
+### Step 4: Testing & Validation
+- [x] Install dependencies
+- [x] Create database & run migrations
+- [x] Seed data
+- [x] Server build (TypeScript compiles) — dist/index.js created
+- [x] Client build (Next.js) — 22 routes compiled successfully
+- [x] Verify pages + admin flows
 
-### Step 5: Testing & Validation
-- [ ] Test all pages load correctly
-- [ ] Verify responsive design
-- [ ] Test JavaScript functionality
-- [ ] Test form validation
-- [ ] Test dynamic features
-
-## Design Requirements
-- CSS variables: --primary-color, --secondary-color, --accent-color
-- Smooth animations and hover effects
-- Scroll animations
-- Sticky navigation bar
-- Mobile hamburger menu
-- Footer with social media icons
-- Flexbox and CSS Grid layout
-
-## Bonus Features
-- Dark/Light mode toggle
-- Animated counters
-- Newsletter subscription form
-- Scroll-to-top button
