@@ -68,3 +68,15 @@ ltc-website/
 - [x] Client build (Next.js) — 22 routes compiled successfully
 - [x] Verify pages + admin flows
 
+## GitHub Pages Deployment (Static Export)
+
+### Step 5: Deploy Next.js as Static Site on GitHub Pages
+- [x] Enable static export in `client/next.config.mjs` (`output: 'export'`, `trailingSlash`)
+- [x] Add GitHub Actions workflow (`.github/workflows/deploy.yml`) to build & deploy `out/`
+- [x] Add fetch timeout to `client/lib/api.ts` so static build doesn't hang without API server
+- [x] Verify local static build works (`npm run build` in client) — all 22 routes generated
+- [ ] Push changes to `main`
+- [ ] Rename GitHub repo to `clfteoffice-hub.github.io` (user site) — user action in GitHub Settings
+- [ ] Enable GitHub Pages → "GitHub Actions" as build source in repo Settings — user action
+- [ ] Confirm site live at `https://clfteoffice-hub.github.io`
+

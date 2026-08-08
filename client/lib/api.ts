@@ -1,10 +1,24 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
+// Short timeout so server-side prerendering/static export doesn't hang when
+// no API server is reachable (e.g. during `next build` / GitHub Pages).
+const FETCH_TIMEOUT_MS = 4000;
+
 export class ApiError extends Error {
   status: number;
   constructor(message: string, status = 500) {
     super(message);
     this.status = status;
+  }
+}
+
+async function fetchWithTimeout(input: RequestInfo | URL, init: RequestInit = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  try {
+    return await fetch(input, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -19,7 +33,7 @@ export async function api<T = any>(
   };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(`${API_URL}${path}`, { ...options, headers });
+  const res = await fetchWithTimeout(`${API_URL}${path}`, { ...options, headers });
 
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
@@ -36,7 +50,7 @@ export async function uploadFile(file: File, category = 'images'): Promise<any> 
   form.append('file', file);
   form.append('category', category);
 
-  const res = await fetch(`${API_URL}/media`, {
+  const res = await fetchWithTimeout(`${API_URL}/media`, {
     method: 'POST',
     headers: token ? { Authorization: `Bearer ${token}` } : {},
     body: form
